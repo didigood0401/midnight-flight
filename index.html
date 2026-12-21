@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
 <meta name="robots" content="noindex, nofollow">
-<title>Полуночный рейс · новогодняя ночь в LUNA</title>
+<title>Полуночный рейс · новогоднее приглашение</title>
 <meta name="description" content="Приглашение на новогоднюю ночь 31 декабря: программа вечера, дресс-код и посадочный талон гостя.">
 <meta name="theme-color" content="#0B1024">
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -185,20 +186,63 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   .place dl{grid-template-columns:1fr;gap:4px}.place dd{margin-bottom:10px}
   .pass .body{grid-template-columns:1fr 1fr}.pass .body .wide{grid-column:span 2}
   header .pill{padding:10px 14px;font-size:13px}
+  .pass .top{padding:18px 18px}.pass .top b{font-size:13px;white-space:nowrap}.pass .top span{font-size:10px}
+  .stamp{top:auto;bottom:96px;right:16px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}.hero h1 .l span{transform:none}.pass{transform:none}
   .stop-card{opacity:1;transform:none}
 }
+
+/* ---- полировка движения ---- */
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+#intro{position:fixed;inset:0;z-index:100;pointer-events:none}
+#intro i{position:absolute;left:0;right:0;height:50.5%;background:#070A18;transition:transform 1.05s cubic-bezier(.77,0,.18,1)}
+#intro i:first-child{top:0}#intro i:last-child{bottom:0}
+#intro b{position:absolute;left:50%;top:50%;height:1px;width:0;background:var(--gold);transform:translate(-50%,-50%);box-shadow:0 0 18px var(--gold);transition:width .75s var(--ease),opacity .4s .9s}
+#intro span{position:absolute;left:50%;top:calc(50% + 18px);transform:translateX(-50%);font-family:"JetBrains Mono";font-size:11px;letter-spacing:.32em;color:var(--mute);opacity:0;transition:opacity .4s}
+#intro.go b{width:min(520px,70vw)}#intro.go span{opacity:1}
+#intro.open i:first-child{transform:translateY(-101%)}#intro.open i:last-child{transform:translateY(101%)}
+#intro.open b,#intro.open span{opacity:0;transition-delay:0s}
+#prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);z-index:40;box-shadow:0 0 10px rgba(233,196,122,.6)}
+h2 .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+h2 .ln>span{display:inline-block;transform:translateY(108%) rotate(2deg);transform-origin:left bottom;transition:transform 1.05s var(--ease)}
+h2.in .ln>span{transform:none}
+h2.in .ln:nth-child(2)>span{transition-delay:.09s}
+h2.rv{opacity:1;transform:none}
+.count b{display:block;overflow:hidden}
+.count b.roll{animation:roll .5s var(--ease)}
+@keyframes roll{0%{transform:translateY(-38%);opacity:0;filter:blur(3px)}100%{transform:none;opacity:1;filter:none}}
+.tag.rv{transform-origin:calc(100% - 28px) 26px;transform:rotate(-14deg) translateY(40px);opacity:0;transition:transform 1.3s cubic-bezier(.34,1.56,.5,1),opacity .6s}
+.tag.rv.in{transform:rotate(var(--r,0deg));opacity:1}
+.tags .tag:nth-child(2){transition-delay:.12s}.tags .tag:nth-child(3){transition-delay:.24s}
+.tag.rv.in:hover{transform:rotate(0) translateY(-6px);transition-delay:0s}
+.route-svg .ring{fill:none;stroke:var(--gold);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.route-svg .ring.pulse{animation:ring 1.2s var(--ease)}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+#plane{filter:drop-shadow(0 0 8px rgba(233,196,122,.75))}
+.pass.out{animation:print 2.2s var(--ease) both;transition:none}
+@keyframes print{0%{transform:translateY(-102%)}38%{transform:translateY(-58%)}50%{transform:translateY(-58%)}100%{transform:none}}
+.pass{position:relative}
+.stamp{position:absolute;right:22px;top:74px;border:2px solid #C8102E;color:#C8102E;font-family:"JetBrains Mono";font-weight:700;font-size:12px;letter-spacing:.18em;padding:6px 10px;border-radius:4px;transform:rotate(-12deg) scale(2.4);opacity:0;pointer-events:none}
+.pass.out .stamp{animation:stamp .45s cubic-bezier(.3,1.6,.5,1) 2.25s both}
+@keyframes stamp{0%{opacity:0;transform:rotate(-12deg) scale(2.4)}100%{opacity:.85;transform:rotate(-12deg) scale(1)}}
+.pill{will-change:transform}
+.board{position:relative;overflow:hidden}
+.board::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(246,226,176,.07) 50%,transparent 60%);transform:translateX(-100%);animation:sheen 7s 3s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}h2 .ln>span{transform:none}.tag.rv{opacity:1;transform:rotate(var(--r,0deg))}.pass.out{animation:none}.pass.out .stamp{animation:none;opacity:.85;transform:rotate(-12deg)}}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><i></i><b></b><span>ПОСАДКА НА РЕЙС PN 2027</span><i></i></div>
+<div id="prog" aria-hidden="true"></div>
 <canvas id="sky" aria-hidden="true"></canvas>
 <canvas id="foil" aria-hidden="true"></canvas>
 
 <header id="hdr"><div class="wrap">
-  <div class="brand">LUNA<span> · </span>2027</div>
+  <div class="brand">ПОЛНОЧЬ<span> · </span>2027</div>
   <nav class="hnav" aria-label="Разделы"><a href="#route">Маршрут</a><a href="#bag">Дресс-код</a><a href="#place">Место</a></nav>
   <a class="pill" href="#rsvp">Посадочный талон</a>
 </div></header>
@@ -207,12 +251,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <section class="hero" id="top"><div class="wrap">
   <span class="kicker">Приглашение · 31 декабря</span>
   <h1><span class="l"><span>Полуночный</span></span><span class="l"><span>рейс</span></span></h1>
-  <div class="board" role="img" aria-label="Табло вылетов: рейс LN 2027, направление Новый год, вылет 31 декабря в 20:00, гейт LUNA, Ташкент, посадка открыта">
+  <div class="board" role="img" aria-label="Табло вылетов: рейс PN 2027, направление Новый год, вылет 31 декабря в 20:00, гейт зал Полночь, посадка открыта">
     <div class="board-head"><span>ВЫЛЕТЫ · DEPARTURES</span><b id="clock">--:--</b></div>
-    <div class="row"><span class="lbl">РЕЙС</span><div class="flaps" data-text="LN 2027"></div></div>
+    <div class="row"><span class="lbl">РЕЙС</span><div class="flaps" data-text="PN 2027"></div></div>
     <div class="row"><span class="lbl">НАПРАВЛЕНИЕ</span><div class="flaps" data-text="НОВЫЙ ГОД"></div></div>
     <div class="row"><span class="lbl">ВЫЛЕТ</span><div class="flaps" data-text="31.12 20:00"></div></div>
-    <div class="row"><span class="lbl">ГЕЙТ</span><div class="flaps" data-text="LUNA ТАШКЕНТ"></div></div>
+    <div class="row"><span class="lbl">ГЕЙТ</span><div class="flaps" data-text="ЗАЛ ПОЛНОЧЬ"></div></div>
     <div class="row status"><span class="lbl">СТАТУС</span><div class="flaps" data-text="ПОСАДКА ОТКРЫТА"></div></div>
   </div>
   <div class="cta"><a class="pill" href="#rsvp">Получить посадочный ↘</a><a class="pill ghost" href="#route">Маршрут вечера</a></div>
@@ -265,10 +309,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <div class="box rv">
     <div class="l">
       <span class="kicker">Гейт</span>
-      <h2 style="font-size:clamp(28px,3.4vw,42px)">LUNA, Ташкент</h2>
+      <h2 style="font-size:clamp(28px,3.4vw,42px)">Зал «Полночь»</h2>
       <dl>
         <dt>ДАТА</dt><dd>31 декабря, сбор гостей с 20:00</dd>
-        <dt>АДРЕС</dt><dd>Пришлём вместе с подтверждением</dd>
+        <dt>АДРЕС</dt><dd>Адрес и схему проезда пришлём вместе с подтверждением</dd>
         <dt>ПАРКОВКА</dt><dd>Бесплатная, у входа</dd>
         <dt>ОТВЕТ ДО</dt><dd>27 декабря</dd>
       </dl>
@@ -284,7 +328,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         </g>
         <circle cx="238" cy="150" r="70" fill="url(#gl)"><animate attributeName="r" values="56;76;56" dur="3.2s" repeatCount="indefinite"/></circle>
         <circle cx="238" cy="150" r="9" fill="#E9C47A"/>
-        <text x="256" y="132" fill="#F3EEE4" font-family="Unbounded" font-size="16" font-weight="600">LUNA</text>
+        <text x="256" y="132" fill="#F3EEE4" font-family="Unbounded" font-size="15" font-weight="600">ПОЛНОЧЬ</text>
       </svg>
     </div>
   </div>
@@ -319,7 +363,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <div class="slot"></div>
       <div class="pass-empty" id="pe">ВАШ ПОСАДОЧНЫЙ<br>ПОЯВИТСЯ ЗДЕСЬ</div>
       <div class="pass-clip"><div class="pass" id="pass">
-        <div class="top"><b>LUNA · LN 2027</b><span>BOARDING PASS</span></div>
+        <div class="top"><b>ПОЛНОЧЬ · PN 2027</b><span>BOARDING PASS</span></div><span class="stamp" id="stamp">НА БОРТУ</span>
         <div class="body">
           <div class="wide"><span>ПАССАЖИР</span><b id="p-name">–</b></div>
           <div><span>ВЫЛЕТ</span><b>20:00</b></div>
@@ -327,10 +371,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
           <div><span>МЕСТО</span><b id="p-seat">–</b></div>
           <div><span>ГОСТЕЙ</span><b id="p-g">–</b></div>
           <div><span>МЕНЮ</span><b id="p-meal" style="font-size:14px">–</b></div>
-          <div><span>ГЕЙТ</span><b>LUNA</b></div>
+          <div><span>ГЕЙТ</span><b>ЗАЛ А</b></div>
           <div class="wide"><span>ТРЕК ДЛЯ ДИДЖЕЯ</span><b id="p-trk" style="font-size:15px">–</b></div>
         </div>
-        <div class="bar"><svg id="bc" viewBox="0 0 300 56" preserveAspectRatio="none"></svg><small id="p-code">LN2027</small></div>
+        <div class="bar"><svg id="bc" viewBox="0 0 300 56" preserveAspectRatio="none"></svg><small id="p-code">PN2027</small></div>
       </div></div>
       <div class="pass-actions" id="pa"><a class="pill" id="ics" href="#">Добавить в календарь</a><button class="pill ghost" id="edit" type="button">Изменить ответ</button></div>
     </div>
@@ -338,13 +382,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>LUNA · Полуночный рейс · 31.12</span><span>Демо-приглашение. Форма не отправляет данные организатору.</span></div></footer>
+<footer><div class="wrap"><span>Полуночный рейс · 31.12</span><span>Демо-приглашение. Форма не отправляет данные организатору.</span></div></footer>
 
 <script>
 (()=>{
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const EVENT = new Date('2026-12-31T20:00:00+05:00');
+const EVENT = new Date('2026-12-31T20:00:00+03:00');
 
 /* ---- звёзды ---- */
 const sky=$('#sky'), sc=sky.getContext('2d'); let W,H,stars=[],DPR=Math.min(devicePixelRatio||1,2);
@@ -401,7 +445,7 @@ function route(){const r=stopsBox.getBoundingClientRect();const vh=innerHeight;
   plane.setAttribute('transform',`translate(${p.x},${p.y}) rotate(${ang})`);
   stopsAt.forEach((s,i)=>{const on=f>=s-.02;sg.children[i].classList.toggle('on',on);cards[i].classList.toggle('on',on)});
 }
-route();addEventListener('scroll',route,{passive:true});addEventListener('resize',route);
+route();addEventListener('scroll',()=>route(),{passive:true});addEventListener('resize',()=>route());
 
 /* ---- конфетти-фольга ---- */
 const foil=$('#foil'),fc=foil.getContext('2d');let parts=[];
@@ -423,7 +467,7 @@ f.addEventListener('submit',e=>{e.preventDefault();const nm=f.nm.value.trim();
   if(nm.length<2){$('#err').textContent='Напишите, пожалуйста, имя – оно будет на посадочном талоне.';f.nm.focus();return}
   $('#err').textContent='';const g=f.g.value;const h=hash(nm.toLowerCase());
   if(g==='0'){$('#p-name').textContent=nm;$('#p-seat').textContent='–';$('#p-g').textContent='0';$('#p-meal').textContent='–';$('#p-trk').textContent='Будем скучать! Ждём вас в следующий раз';$('#p-code').textContent='CANCELLED'}
-  else{const seat=(1+h%24)+'ABCDEF'[h%6];$('#p-name').textContent=nm;$('#p-seat').textContent=seat;$('#p-g').textContent=g==='2'?'2':'1';$('#p-meal').textContent=f.m.value;$('#p-trk').textContent=f.trk.value.trim()||'На выбор диджея';$('#p-code').textContent='LN'+(h%100000).toString().padStart(5,'0')}
+  else{const seat=(1+h%24)+'ABCDEF'[h%6];$('#p-name').textContent=nm;$('#p-seat').textContent=seat;$('#p-g').textContent=g==='2'?'2':'1';$('#p-meal').textContent=f.m.value;$('#p-trk').textContent=f.trk.value.trim()||'На выбор диджея';$('#p-code').textContent='PN'+(h%100000).toString().padStart(5,'0')}
   barcode(h);
   pass.classList.remove('out');void pass.offsetWidth;pe.style.opacity=0;
   setTimeout(()=>{pass.classList.add('out');pa.classList.add('show');
@@ -437,9 +481,42 @@ try{const s=JSON.parse(localStorage.getItem('ln2027')||'null');if(s){f.nm.value=
 /* ---- календарь (.ics) ---- */
 function ics(e){e.preventDefault();const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   const end=new Date(EVENT.getTime()+7*36e5);
-  const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LUNA//LN2027//RU','BEGIN:VEVENT','UID:ln2027@luna','DTSTAMP:'+z(new Date()),'DTSTART:'+z(EVENT),'DTEND:'+z(end),'SUMMARY:Полуночный рейс · Новый год в LUNA','LOCATION:LUNA, Ташкент','DESCRIPTION:Сбор гостей с 20:00. Дресс-код: что-то блестящее.','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='luna-new-year.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+  const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//POLNOCH//PN2027//RU','BEGIN:VEVENT','UID:pn2027@polnoch','DTSTAMP:'+z(new Date()),'DTSTART:'+z(EVENT),'DTEND:'+z(end),'SUMMARY:Полуночный рейс · Новый год','LOCATION:Зал «Полночь»','DESCRIPTION:Сбор гостей с 20:00. Дресс-код: что-то блестящее.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='polnoch-new-year.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 $('#ics').addEventListener('click',ics);$('#ics2').addEventListener('click',ics);
+
+/* ---- полировка движения ---- */
+const intro=$('#intro');
+if(RM||sessionStorage.getItem('pn_seen')){intro.remove()}else{
+  requestAnimationFrame(()=>intro.classList.add('go'));
+  setTimeout(()=>intro.classList.add('open'),900); setTimeout(()=>intro.remove(),2100);
+  try{sessionStorage.setItem('pn_seen','1')}catch(_){}}
+// плавная прокрутка
+let lenis=null;
+addEventListener('load',()=>{if(!RM&&window.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});
+  const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
+  lenis.on('scroll',()=>{sy=scrollY;route();prog()});}});
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2)return;const t=$(id);if(!t)return;e.preventDefault();
+  if(lenis)lenis.scrollTo(t,{offset:-70,duration:1.4});else t.scrollIntoView({behavior:RM?'auto':'smooth'})}));
+// прогресс
+const pb=$('#prog');function prog(){const h=document.documentElement.scrollHeight-innerHeight;pb.style.transform=`scaleX(${h>0?scrollY/h:0})`}
+addEventListener('scroll',prog,{passive:true});prog();
+// заголовки по строкам
+$$('h2').forEach(h=>{const parts=h.innerHTML.split(/<br\s*\/?>/i);h.innerHTML=parts.map(p=>`<span class="ln"><span>${p}</span></span>`).join('');h.classList.add('rv');io.observe(h)});
+// отсчёт с перелистыванием
+const prev={};const mo=new MutationObserver(ms=>ms.forEach(m=>{const el=m.target.nodeType===3?m.target.parentElement:m.target;if(!el||!el.id)return;
+  if(prev[el.id]!==el.textContent){prev[el.id]=el.textContent;if(!RM){el.classList.remove('roll');void el.offsetWidth;el.classList.add('roll')}}}));
+['#cd-d','#cd-h','#cd-m','#cd-s'].forEach(id=>{const el=$(id);prev[el.id]=el.textContent;mo.observe(el,{childList:true,characterData:true,subtree:true})});
+// кольца на остановках
+const rings=[...sg.children].map(c=>{const r=c.cloneNode();r.setAttribute('class','ring');sg.insertBefore(r,c);return r});
+const was=stopsAt.map(()=>false);
+const _route=route;route=function(){_route();[...sg.querySelectorAll('.stop')].forEach((c,i)=>{const on=c.classList.contains('on');if(on&&!was[i]&&!RM){rings[i].classList.remove('pulse');void rings[i].getBBox();rings[i].classList.add('pulse')}was[i]=on})};
+// магнитные кнопки
+if(matchMedia('(hover:hover)').matches&&!RM){$$('.pill').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)*.22,y=(e.clientY-r.top-r.height/2)*.3;b.style.transform=`translate(${x}px,${y}px)`});
+  b.addEventListener('pointerleave',()=>{b.style.transition='transform .5s cubic-bezier(.3,1.5,.5,1)';b.style.transform='';setTimeout(()=>b.style.transition='',500)})})}
+// смена статуса на табло
+const st=$('.row.status .flaps');const ST=['ПОСАДКА ОТКРЫТА','ИДЁТ РЕГИСТРАЦИЯ'];let si=0;
+setInterval(()=>{if(document.hidden)return;si=(si+1)%2;st.dataset.text=ST[si];buildFlaps(st);flip(st,0)},9000);
 })();
 </script>
 </body>
